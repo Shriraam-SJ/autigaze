@@ -1,0 +1,15 @@
+Camera (OpenCV)
+   ↓
+Frame Processor
+   ↓
+DECA / 3DDFA → Skull mesh
+ETH-XGaze → Gaze
+HopeNet → Head pose
+   ↓
+Sensor Fusion (PyTorch + Kalman)
+   ↓
+Analytics (OpenFace + OpenPose)
+   ↓
+Logger (Parquet + MongoDB)
+   ↓
+Visualization (OpenCV + Three.js)

@@ -1,0 +1,43 @@
+face_tracking_system/
+
+│
+├── main.py
+├── config.py
+├── requirements.txt
+│
+├── core/
+│   ├── camera.py
+│   ├── frame_processor.py
+│   └── pipeline.py
+│
+├── perception/
+│   ├── face_mesh.py
+│   ├── eye_tracker.py
+│   ├── head_pose.py
+│   └── landmark_utils.py
+│
+├── fusion/
+│   └── feature_fusion.py
+│
+├── analytics/
+│   ├── blink_detector.py
+│   ├── gaze_estimator.py
+│   └── attention_metrics.py
+│
+├── logging/
+│   ├── csv_logger.py
+│   ├── excel_logger.py
+│   └── database_logger.py
+│
+├── visualization/
+│   ├── mesh_renderer.py
+│   └── dashboard.py
+│
+├── utils/
+│   ├── filters.py
+│   ├── math3d.py
+│   └── time_utils.py
+│
+└── data/
+    ├── logs/
+    └── recordings/
