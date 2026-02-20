@@ -1,0 +1,173 @@
+core/ → Perception Nervous System
+Purpose: Frame acquisition + inference orchestration + hardware routing.
+Final stack
+OpenCV → Camera IO + preprocessing
+PyTorch → Primary inference runtime
+ONNX Runtime → Cross-model execution bridge
+TensorRT → GPU inference acceleration
+Why this stack stays frozen
+This combo gives you:
+Research flexibility (PyTorch)
+Deployment portability (ONNX)
+Real-time performance (TensorRT)
+You can train, export, and deploy without rewriting pipelines.
+perception/ → Visual Cortex Layer
+This layer extracts raw human geometry.
+face_mesh.py
+Final tech binding
+DECA → High-detail expression + skin deformation
+3DDFA-V2 → Dense 3D face alignment (real-time skull pose)
+Basel Face Model → Morphable skull prior
+Output
+Dense 3D face vertices
+Expression coefficients
+Skull orientation
+You’re reconstructing an animatable head, not just plotting dots.
+eye_tracker.py
+Final tech binding
+Primary model:
+ETH-XGaze → High-accuracy appearance gaze
+Secondary fallback:
+Gaze360 → Extreme head rotation robustness
+Real-time variant:
+RT-GENE → Balanced performance
+Output
+3D gaze vector
+Eye openness
+Blink probability
+Appearance-based inference makes this robust to glasses, shadows, occlusion.
+head_pose.py
+Final tech binding
+Hybrid estimation:
+HopeNet → Deep CNN head pose regression
+OpenCV solvePnP → Geometric baseline
+3DDFA pose output → Alignment refinement
+Output
+Pitch
+Yaw
+Roll
+Pose confidence
+Fusion of geometric + neural estimation stabilizes drift.
+landmark_utils.py
+Role
+Multi-model landmark abstraction.
+Supports:
+MediaPipe indices (prototype legacy)
+3DDFA landmarks
+DECA mesh vertices
+This module prevents vendor lock-in across perception engines.
+fusion/ → Sensor Fusion Brain
+Final stack
+PyTorch fusion network
+Kalman filtering
+Bayesian smoothing
+Input signals
+Gaze vector (ETH-XGaze)
+Eyeball ray (3D skull)
+Head pose (HopeNet / 3DDFA)
+Blink state
+Output
+Unified gaze direction
+Attention stability index
+Motion coherence metrics
+This layer converts multiple imperfect sensors into one reliable perceptual estimate.
+analytics/ → Cognitive Interpretation Layer
+Where geometry becomes behavioral inference.
+Blink & fatigue
+RT-GENE blink metrics
+OpenFace AU45 (blink action unit)
+Expression & emotion
+OpenFace 2.0 → Facial Action Units
+Affect inference via AU combinations
+Posture & body attention
+OpenPose
+BlazePose
+Multimodal attention model inputs
+Copy code
+
+Eye gaze
++ Blink rate
++ Head pose
++ Facial tension
++ Body posture
+Attention becomes probabilistic, not binary.
+logging/ → Memory Architecture
+Final stack
+Pandas → Structured frame logging
+PyArrow → Parquet compression
+MongoDB → Document storage
+TimescaleDB (optional) → Time-series scaling
+CSV remains prototype-only.
+Production logging handles millions of frames efficiently.
+visualization/ → Externalized Perception
+Final stack
+Real-time overlays:
+OpenCV rendering
+Scientific plotting:
+PyQtGraph
+Interactive dashboards:
+Streamlit / Plotly Dash
+3D skull rendering:
+Three.js (WebGL mesh visualization)
+You will be able to rotate reconstructed faces in-browser.
+hardware_acceleration/ → Latency Compression Layer
+Final deployment engines
+GPU:
+NVIDIA TensorRT
+CPU / Edge:
+Intel OpenVINO
+Cross-platform:
+ONNX Runtime
+Embedded (future):
+Jetson Orin / Xavier
+This layer reduces inference lag from human-noticeable → machine-real-time.
+SYSTEM EXECUTION FLOW (FINAL)
+Copy code
+
+Camera (OpenCV)
+   ↓
+Frame Processor
+   ↓
+DECA / 3DDFA → Skull mesh
+ETH-XGaze → Gaze
+HopeNet → Head pose
+   ↓
+Sensor Fusion (PyTorch + Kalman)
+   ↓
+Analytics (OpenFace + OpenPose)
+   ↓
+Logger (Parquet + MongoDB)
+   ↓
+Visualization (OpenCV + Three.js)
+A full perception → cognition → storage pipeline.
+DEVELOPMENT PHASING (FINALIZED)
+To prevent architectural overload, build in this locked order:
+Phase 1 — Prototype Geometry
+OpenCV camera
+MediaPipe mesh
+CSV logging
+Phase 2 — Deep Perception Upgrade
+Integrate 3DDFA
+Add ETH-XGaze
+Add HopeNet
+Phase 3 — True 3D Modeling
+Integrate DECA
+Fit skull + eyeball sphere
+Phase 4 — Fusion Intelligence
+Sensor fusion network
+Kalman smoothing
+Phase 5 — Behavioral Analytics
+OpenFace AU
+Blink + fatigue
+Posture tracking
+Phase 6 — Acceleration
+Export ONNX
+Deploy TensorRT / OpenVINO
+Each phase produces a functional system — not a half-built cathedral.
+Conceptual Anchor (carry this forward)
+Your stack now spans five perception abstractions:
+Pixels → camera photons
+Geometry → landmarks / skull mesh
+Vectors → gaze & pose
+Cognition proxies → attention metrics
+Time-series memory → behavioral logs
